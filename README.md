@@ -1,58 +1,72 @@
-# 🇮🇳 Indian Stock Market Analytics Dashboard
+<div align="center">
 
-A Streamlit-based dashboard for exploring Indian equities and market indices using Python, Yahoo Finance (`yfinance`), Pandas and Plotly.
+# 🇮🇳 India Market Terminal
 
-## Features
+### Indian Stock Market Analytics Dashboard
 
-- Market overview: NIFTY 50, SENSEX, BANK NIFTY and NIFTY IT.
-- NSE stock explorer with candlestick and volume charts.
-- Technical indicators: SMA 20, SMA 50, RSI 14, MACD and signal line.
-- Basic NSE screener with daily change, approximate 1-month return and volume.
-- Session-only paper portfolio with unrealised P/L.
-- Editable watchlist and CSV exports.
-- Dark financial-terminal interface.
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1100&color=38BDF8&center=true&vCenter=true&width=700&lines=Explore+NSE+%26+BSE+market+trends;Compare+prices+with+technical+indicators;Screen+stocks+and+track+a+paper+portfolio" alt="Animated introduction: explore Indian markets, compare indicators, screen stocks, and track a paper portfolio" />
+</a>
 
-## Project structure
+<br />
 
-```text
-Indian_Stock_Market_Dashboard/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── .streamlit/
-│   └── config.toml
-├── src/
-│   ├── __init__.py
-│   ├── market_data.py
-│   └── portfolio.py
-├── tests/
-│   └── test_indicators.py
-└── data/
-    └── README.md
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Plotly](https://img.shields.io/badge/Charts-Plotly-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/python/)
+[![Market data](https://img.shields.io/badge/Data-Yahoo%20Finance-6001D2?logo=yahoo&logoColor=white)](https://finance.yahoo.com/)
+
+<br />
+
+**A dark, interactive dashboard for exploring Indian equities and market indices.**
+
+[Features](#-dashboard-at-a-glance) · [Quick start](#-get-started) · [Data notes](#-data--responsible-use)
+
+</div>
+
+---
+
+## 📊 Dashboard at a glance
+
+| 🧭 Market overview | 🔎 Stock explorer | ⚡ Market screener |
+|:--|:--|:--|
+| Follow NIFTY 50, SENSEX, BANK NIFTY and NIFTY IT, alongside a quick watch of popular stocks. | Explore candlesticks and volume with SMA 20, SMA 50, RSI 14 and MACD. Choose a history period and export price history to CSV. | Filter the curated NSE universe by daily change, sort by price, volume or approximate one-month return, and export results. |
+
+| 💼 Paper portfolio | 👀 Watchlist | 🌙 Interface |
+|:--|:--|:--|
+| Track session-only holdings and unrealised profit/loss without connecting to a broker. | Keep an editable list of stocks and review their latest available quotes. | A dark financial-terminal layout with interactive Plotly charts. |
+
+## 🧩 How the dashboard works
+
+```mermaid
+flowchart LR
+    A[Yahoo Finance<br/>market data] --> B[yfinance + Pandas<br/>fetch and prepare]
+    B --> C[Indicators<br/>SMA · RSI · MACD]
+    C --> D[Plotly charts<br/>interactive views]
+    D --> E[Streamlit<br/>dashboard]
+    E --> F[Explore · Screen<br/>Track · Export]
+    classDef source fill:#201b3d,stroke:#a78bfa,color:#f8fafc
+    classDef process fill:#10283a,stroke:#38bdf8,color:#f8fafc
+    classDef output fill:#123126,stroke:#4ade80,color:#f8fafc
+    class A source
+    class B,C,D process
+    class E,F output
 ```
 
-## Requirements
+## 🚀 Get started
 
-- Python 3.10 or newer
-- Internet connection for Yahoo Finance data
-- Windows, macOS or Linux
+**You’ll need:** Python 3.10 or newer and an internet connection for market data.
 
-## Run on Windows
+### Windows
 
-Open Command Prompt or PowerShell inside this project folder:
-
-```bash
+```powershell
 python -m venv .venv
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Your browser should open the dashboard. If it does not, visit `http://localhost:8501`.
-
-## Run on macOS / Linux
+### macOS / Linux
 
 ```bash
 python3 -m venv .venv
@@ -62,48 +76,61 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Data and symbols
+Open [http://localhost:8501](http://localhost:8501) if the dashboard doesn’t open automatically.
 
-- NSE equity symbols use Yahoo Finance's `.NS` suffix (for example `RELIANCE.NS`).
-- The index symbols are `^NSEI`, `^BSESN`, `^NSEBANK` and `^CNXIT`.
-- The screener is based on the curated symbol universe in `src/market_data.py`.
-- Data is fetched when needed and cached briefly by Streamlit to reduce repeated requests.
+## 🗂️ Project layout
 
-Yahoo Finance is an unofficial data source for Indian exchanges. Its data can be delayed, incomplete, rate-limited or unavailable. The dashboard does not claim to provide an exchange-certified real-time feed.
+```text
+Indian_Stock_Market_Dashboard/
+├── app.py                  # Streamlit interface and charts
+├── requirements.txt        # Python dependencies
+├── .streamlit/config.toml  # App theme
+├── src/
+│   ├── market_data.py      # Data fetching and indicators
+│   └── portfolio.py        # Paper portfolio calculations
+├── tests/
+│   └── test_indicators.py
+└── data/                   # Data notes
+```
 
-## Technical indicators
+## 📈 Indicators
 
-- **SMA 20 / SMA 50:** rolling averages of adjusted daily closing prices.
-- **RSI 14:** rolling average gains and losses over 14 periods.
-- **MACD:** EMA(12) minus EMA(26); signal is EMA(9) of MACD.
+| Indicator | Calculation |
+|:--|:--|
+| **SMA 20 / SMA 50** | Rolling averages of daily closing prices |
+| **RSI 14** | Relative strength index over 14 periods |
+| **MACD** | EMA(12) − EMA(26), with EMA(9) signal line |
 
-Indicators are informational and should not be used as standalone trading signals.
+These indicators are informational and should not be used as standalone trading signals.
 
-## Portfolio tracker
-
-The portfolio is a session-only paper tracker. Holdings are lost when the Streamlit session resets. It does not connect to a broker, store personal financial data, or place orders.
-
-## Tests
+## 🧪 Run the tests
 
 ```bash
 pytest -q
 ```
 
-## Troubleshooting
+## 📝 Data & responsible use
 
-1. **No data shown:** confirm internet access and retry. Yahoo Finance may temporarily block or fail requests.
-2. **Unknown ticker:** check the symbol in Yahoo Finance and verify its exchange suffix.
-3. **Package issue:** use a fresh virtual environment and install `requirements.txt`.
-4. **Port already in use:** run `streamlit run app.py --server.port 8502`.
+- NSE equity tickers use Yahoo Finance’s `.NS` suffix, such as `RELIANCE.NS`.
+- Index tickers: `^NSEI`, `^BSESN`, `^NSEBANK` and `^CNXIT`.
+- The screener uses a curated symbol list in `src/market_data.py`.
+- Quotes and history come from Yahoo Finance via `yfinance`. This is an unofficial source; data may be delayed, incomplete, rate-limited or unavailable.
+- The portfolio is held only for the current Streamlit session. It does not store personal financial data, connect to a broker or place orders.
+- This project is for education and visualization, not investment advice. Verify prices and corporate actions with official exchange or broker sources before making financial decisions.
 
-## Responsible use
+## 🛠️ Troubleshooting
 
-This is an educational data-visualization project, not investment advice. Verify all prices and corporate actions with official exchange/broker sources before making financial decisions. No trade execution is implemented.
+| Issue | Try this |
+|:--|:--|
+| No market data | Check your internet connection and retry later; the data provider may be temporarily unavailable. |
+| Unknown ticker | Check the symbol and its exchange suffix in Yahoo Finance. |
+| Package installation issue | Create a fresh virtual environment and reinstall `requirements.txt`. |
+| Port already in use | Run `streamlit run app.py --server.port 8502`. |
 
-## Suggested future upgrades
+<div align="center">
 
-- NSE official data provider integration (subject to provider terms and access).
-- Persistent portfolio storage with authentication.
-- More advanced screening and sector-wise analytics.
-- Backtesting with transaction costs and survivorship-bias controls.
-- Deployment to Streamlit Community Cloud or another hosting platform.
+### Built for curious market watchers 📉📈
+
+*Explore the data. Understand the limits. Make your own decisions.*
+
+</div>
